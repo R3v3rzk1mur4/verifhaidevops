@@ -1,0 +1,102 @@
+# Secure Architecture (SA) Assessment
+# Practice: Design secure architecture patterns for AI systems with defense in depth
+# Category: Design
+# AI Threats Addressed: EA (Excessive Agency), AGH (Agent Goal Hijack), RA (Rogue Agents)
+#
+# Instructions:
+# 1. Fill in your responses (yes | partial | no | na)
+# 2. Add evidence links where applicable
+# 3. Add notes for context
+# 4. Commit and push to trigger CI scoring
+
+practice: SA
+domain: software
+assessed_by: your.email@example.com
+assessed_date: 2026-01-23
+status: draft
+
+# Level 1: Foundational
+level_1:
+  - id: SA-L1-01
+    question: "Is the AI system architecture documented?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L1-02
+    question: "Are permission boundaries enforced at architecture level?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L1-03
+    question: "Is input validation implemented before AI processing?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L1-04
+    question: "Is output filtering implemented after AI processing?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L1-05
+    question: "Is a kill switch / emergency stop implemented?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 2: Comprehensive
+level_2:
+  - id: SA-L2-01
+    question: "Is defense in depth implemented (multiple security layers)?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L2-02
+    question: "Is AI execution sandboxed or isolated?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L2-03
+    question: "Are human-in-the-loop approvals required for high-risk actions?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L2-04
+    question: "Is agent-to-agent communication secured?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L2-05
+    question: "Are circuit breakers implemented for failure containment?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 3: Industry-Leading
+level_3:
+  - id: SA-L3-01
+    question: "Is zero-trust architecture applied to AI components?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L3-02
+    question: "Are AI security patterns documented and reused?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SA-L3-03
+    question: "Is architecture reviewed by security team before implementation?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+notes: ""

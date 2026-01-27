@@ -1,0 +1,90 @@
+# Monitoring & Logging (ML) Assessment
+# Practice: Monitor AI system behavior and maintain audit logs for detection and response
+# Category: Operations
+# AI Threats Addressed: EA (Excessive Agency), AGH (Agent Goal Hijack), RA (Rogue Agents)
+
+practice: ML
+domain: software
+assessed_by: your.email@example.com
+assessed_date: 2026-01-23
+status: draft
+
+# Level 1: Foundational
+level_1:
+  - id: ML-L1-01
+    question: "Are AI system actions logged?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L1-02
+    question: "Do logs include sufficient context for security analysis?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L1-03
+    question: "Are logs protected from tampering?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L1-04
+    question: "Is there basic alerting for security events?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 2: Comprehensive
+level_2:
+  - id: ML-L2-01
+    question: "Is centralized logging implemented for all AI components?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L2-02
+    question: "Are anomaly detection rules defined for AI behavior?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L2-03
+    question: "Is there monitoring for excessive agency indicators?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L2-04
+    question: "Are AI actions correlated with user sessions?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L2-05
+    question: "Is log retention policy defined and enforced?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 3: Industry-Leading
+level_3:
+  - id: ML-L3-01
+    question: "Is ML-based anomaly detection used for AI behavior?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L3-02
+    question: "Are real-time dashboards available for AI security metrics?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ML-L3-03
+    question: "Is automated response implemented for security alerts?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+notes: ""

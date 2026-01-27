@@ -1,0 +1,52 @@
+# VerifhaiDevOps Configuration
+# https://github.com/your-org/verifhaidevops
+#
+# This file configures HAIAMM security maturity tracking for your project.
+# Edit this file to match your project's needs.
+
+version: "1.0"
+
+project:
+  name: "My AI Project"                    # Your project name
+  type: "agent"                            # agent | llm-integration | pipeline | infrastructure | other
+  description: "Brief description of your AI system"
+  risk_level: "medium"                     # low | medium | high | critical
+  owner: "team@example.com"                # Primary contact
+  # repository: "https://github.com/org/repo"  # Optional
+
+# Domains to assess (uncomment those relevant to your project)
+domains:
+  - software                               # AI applications, models, code
+  - data                                   # Training data, operational data
+  # - infrastructure                       # Cloud, deployment, hosting
+  # - vendors                              # Third-party AI services
+  # - processes                            # Workflows, governance
+  # - endpoints                            # APIs, user interfaces
+
+# Practice configuration (optional)
+# practices:
+#   enabled:                               # Only assess these (default: all)
+#     - SR
+#     - TA
+#     - SA
+#   required:                              # These must pass threshold
+#     - SR
+#     - TA
+
+settings:
+  fail_threshold: 1.0                      # CI fails if overall score < this (0-3)
+  require_evidence: false                  # Require evidence for 'yes' answers
+  assessment_frequency: "quarterly"        # monthly | quarterly | semi-annually | annually
+  target_level: 2                          # Target maturity level (1-3)
+  auto_commit_scorecards: true             # Auto-commit generated scorecards
+
+# Notifications (optional)
+# notifications:
+#   slack_webhook: "${SLACK_WEBHOOK}"      # Use env var
+#   email:
+#     - security@example.com
+
+# Custom metadata (optional)
+# metadata:
+#   compliance: ["SOC2", "ISO27001"]
+#   team: "AI Platform"

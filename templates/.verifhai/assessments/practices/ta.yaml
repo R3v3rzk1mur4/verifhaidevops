@@ -1,0 +1,108 @@
+# Threat Assessment (TA) Assessment
+# Practice: Identify and analyze threats specific to AI systems including adversarial attacks
+# Category: Design
+# AI Threats Addressed: EA, AGH, TM, RA (all)
+#
+# Instructions:
+# 1. Fill in your responses (yes | partial | no | na)
+# 2. Add evidence links where applicable
+# 3. Add notes for context
+# 4. Commit and push to trigger CI scoring
+
+practice: TA
+domain: software                           # Change if assessing different domain
+assessed_by: your.email@example.com
+assessed_date: 2026-01-23
+status: draft
+
+# Level 1: Foundational
+level_1:
+  - id: TA-L1-01
+    question: "Has a threat model been created for the AI system?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L1-02
+    question: "Are AI-specific threats identified (prompt injection, data poisoning, etc.)?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L1-03
+    question: "Are Excessive Agency (EA) risks documented?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L1-04
+    question: "Are Agent Goal Hijacking (AGH) risks documented?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L1-05
+    question: "Are Tool Misuse (TM) risks documented?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L1-06
+    question: "Are Rogue Agent (RA) risks documented?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 2: Comprehensive
+level_2:
+  - id: TA-L2-01
+    question: "Is threat modeling performed for each new feature/capability?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L2-02
+    question: "Are threats prioritized by risk (likelihood × impact)?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L2-03
+    question: "Are mitigations defined for each identified threat?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L2-04
+    question: "Is threat model reviewed when AI capabilities change?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L2-05
+    question: "Are OWASP LLM Top 10 and Agentic AI risks considered?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 3: Industry-Leading
+level_3:
+  - id: TA-L3-01
+    question: "Is red teaming performed on the AI system?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L3-02
+    question: "Is threat intelligence integrated into threat modeling?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: TA-L3-03
+    question: "Are threat model findings tracked to remediation?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+notes: ""

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verifhai.dev/schemas/practice.schema.json",
+  "title": "HAIAMM Practice Assessment",
+  "description": "Assessment responses for a single HAIAMM practice",
+  "type": "object",
+  "required": ["practice", "domain", "assessed_by", "assessed_date"],
+  "properties": {
+    "practice": {
+      "type": "string",
+      "description": "Practice ID",
+      "enum": ["SM", "PC", "EG", "TA", "SR", "SA", "DR", "IR", "ST", "EH", "IM", "ML"]
+    },
+    "domain": {
+      "type": "string",
+      "description": "Domain being assessed",
+      "enum": ["software", "data", "infrastructure", "vendors", "processes", "endpoints"]
+    },
+    "assessed_by": {
+      "type": "string",
+      "description": "Email of person completing assessment"
+    },
+    "assessed_date": {
+      "type": "string",
+      "description": "Date of assessment",
+      "format": "date"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "Email of reviewer (optional)"
+    },
+    "reviewed_date": {
+      "type": "string",
+      "description": "Date of review",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "description": "Assessment status",
+      "enum": ["draft", "in_review", "approved", "needs_update"],
+      "default": "draft"
+    },
+    "level_1": {
+      "type": "array",
+      "description": "Level 1 (Foundational) questions",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "level_2": {
+      "type": "array",
+      "description": "Level 2 (Comprehensive) questions",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "level_3": {
+      "type": "array",
+      "description": "Level 3 (Industry-Leading) questions",
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "General notes about this practice assessment"
+    },
+    "action_items": {
+      "type": "array",
+      "description": "Action items to improve this practice",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["open", "in_progress", "done"]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": ["id", "question", "response"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Question ID (e.g., SR-L1-01)",
+          "pattern": "^[A-Z]{2}-L[1-3]-[0-9]{2}$"
+        },
+        "question": {
+          "type": "string",
+          "description": "The assessment question"
+        },
+        "response": {
+          "type": "string",
+          "description": "Response to the question",
+          "enum": ["yes", "partial", "no", "na"]
+        },
+        "evidence": {
+          "type": "string",
+          "description": "Link to evidence or file path"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional notes or context"
+        },
+        "finding": {
+          "type": "string",
+          "description": "Specific finding if response is 'no' or 'partial'"
+        },
+        "remediation": {
+          "type": "string",
+          "description": "Planned remediation if response is 'no' or 'partial'"
+        }
+      }
+    }
+  }
+}

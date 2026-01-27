@@ -1,0 +1,72 @@
+# VerifhaiDevOps - HAIAMM Security Assessment Workflow
+#
+# This workflow runs on changes to .verifhai/ and:
+# 1. Validates YAML files
+# 2. Calculates HAIAMM maturity scores
+# 3. Generates markdown scorecards
+# 4. Comments on PRs with summary
+# 5. Fails if score is below threshold
+#
+# Copy this file to your repo: .github/workflows/verifhai.yml
+
+name: HAIAMM Security Assessment
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - '.verifhai/**'
+  pull_request:
+    paths:
+      - '.verifhai/**'
+  # Allow manual trigger
+  workflow_dispatch:
+
+# Limit concurrent runs
+concurrency:
+  group: verifhai-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assess:
+    name: HAIAMM Assessment
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write        # To commit scorecards
+      pull-requests: write   # To comment on PRs
+      security-events: write # For SARIF upload (optional)
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run VerifhaiDevOps
+        id: verifhai
+        uses: your-org/verifhaidevops@v1
+        with:
+          config-path: '.verifhai'
+          fail-threshold: ''          # Use config.yaml setting
+          generate-scorecard: 'true'
+          comment-on-pr: 'true'
+          commit-scorecards: ${{ github.event_name == 'push' }}
+          # slack-webhook: ${{ secrets.SLACK_WEBHOOK }}
+
+      - name: Summary
+        run: |
+          echo "## HAIAMM Assessment Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Metric | Value |" >> $GITHUB_STEP_SUMMARY
+          echo "|--------|-------|" >> $GITHUB_STEP_SUMMARY
+          echo "| Score | ${{ steps.verifhai.outputs.score }} / 3.0 |" >> $GITHUB_STEP_SUMMARY
+          echo "| Level | ${{ steps.verifhai.outputs.level }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Passed | ${{ steps.verifhai.outputs.passed }} |" >> $GITHUB_STEP_SUMMARY
+
+      # Optional: Upload scorecard as artifact
+      - name: Upload Scorecard
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: haiamm-scorecard
+          path: .verifhai/scorecards/
+          retention-days: 90

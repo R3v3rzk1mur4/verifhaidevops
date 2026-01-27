@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+/test-output/
+/tmp/
+
+# Build
+/dist/
+/build/
+
+# Dependencies (if any added later)
+/node_modules/
+/__pycache__/
+*.pyc

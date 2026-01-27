@@ -1,0 +1,113 @@
+# Security Requirements (SR) Assessment
+# Practice: Define security requirements including permission boundaries and constraints
+# Category: Design
+# AI Threats Addressed: EA (Excessive Agency), AGH (Agent Goal Hijack), TM (Tool Misuse)
+#
+# Instructions:
+# 1. Fill in your responses (yes | partial | no | na)
+# 2. Add evidence links where applicable
+# 3. Add notes for context
+# 4. Commit and push to trigger CI scoring
+
+practice: SR
+domain: software                           # Change if assessing different domain
+assessed_by: your.email@example.com        # Your email
+assessed_date: 2026-01-23                  # YYYY-MM-DD
+status: draft                              # draft | in_review | approved | needs_update
+
+# Level 1: Foundational
+# Essential security requirements basics everyone needs
+level_1:
+  - id: SR-L1-01
+    question: "Are security requirements documented for the AI system?"
+    response: ""                           # yes | partial | no | na
+    evidence: ""                           # Link to evidence (e.g., evidence/security-requirements.md)
+    notes: ""
+
+  - id: SR-L1-02
+    question: "Do requirements define what the AI system CAN and CANNOT do?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L1-03
+    question: "Are permission boundaries specified for AI actions?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L1-04
+    question: "Do requirements address AI-specific threats (EA, AGH, TM, RA)?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L1-05
+    question: "Is there a process to review and update requirements?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 2: Comprehensive
+# Structured practices for maturing security teams
+level_2:
+  - id: SR-L2-01
+    question: "Are requirements formally documented using CAN/CANNOT/MUST model?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L2-02
+    question: "Are requirements reviewed and approved by security team?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L2-03
+    question: "Do requirements specify data handling constraints?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L2-04
+    question: "Are requirements traced to implementation?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L2-05
+    question: "Are requirements versioned and change-controlled?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 3: Industry-Leading
+# Optimized practices for security-conscious organizations
+level_3:
+  - id: SR-L3-01
+    question: "Are requirements automatically validated against implementation?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L3-02
+    question: "Do requirements adapt based on threat intelligence?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: SR-L3-03
+    question: "Are requirements metrics tracked and reported?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# General notes about this practice
+notes: ""
+
+# Action items to improve this practice (optional)
+# action_items:
+#   - description: "Create CAN/CANNOT/MUST document"
+#     owner: "you@example.com"
+#     due_date: "2026-02-15"
+#     status: "open"

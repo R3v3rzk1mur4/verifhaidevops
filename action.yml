@@ -1,0 +1,251 @@
+name: 'VerifhaiDevOps'
+description: 'GitOps-native HAI Security Maturity Assessment using HAIAMM framework'
+author: 'Verifhai'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  config-path:
+    description: 'Path to .verifhai directory'
+    required: false
+    default: '.verifhai'
+  fail-threshold:
+    description: 'Minimum score to pass (0-3). Overrides config.yaml setting.'
+    required: false
+    default: ''
+  generate-scorecard:
+    description: 'Generate markdown scorecard'
+    required: false
+    default: 'true'
+  comment-on-pr:
+    description: 'Post summary comment on pull request'
+    required: false
+    default: 'true'
+  commit-scorecards:
+    description: 'Commit generated scorecards to repo'
+    required: false
+    default: 'false'
+  output-sarif:
+    description: 'Generate SARIF output for GitHub Security tab'
+    required: false
+    default: 'false'
+  slack-webhook:
+    description: 'Slack webhook URL for notifications'
+    required: false
+    default: ''
+
+outputs:
+  score:
+    description: 'Overall HAIAMM score (0-3)'
+    value: ${{ steps.score.outputs.score }}
+  level:
+    description: 'Maturity level (L0/L1/L2/L3)'
+    value: ${{ steps.score.outputs.level }}
+  passed:
+    description: 'Whether score meets threshold (true/false)'
+    value: ${{ steps.score.outputs.passed }}
+  scorecard-path:
+    description: 'Path to generated scorecard'
+    value: ${{ steps.scorecard.outputs.path }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup
+      shell: bash
+      run: |
+        echo "::group::Setup VerifhaiDevOps"
+
+        # Install yq if not present
+        if ! command -v yq &> /dev/null; then
+          echo "Installing yq..."
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            sudo wget -qO /usr/local/bin/yq https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64
+            sudo chmod +x /usr/local/bin/yq
+          elif [[ "$RUNNER_OS" == "macOS" ]]; then
+            brew install yq
+          fi
+        fi
+
+        # Make scripts executable
+        chmod +x ${{ github.action_path }}/scripts/*.sh
+
+        echo "::endgroup::"
+
+    - name: Validate
+      shell: bash
+      run: |
+        echo "::group::Validate YAML files"
+        ${{ github.action_path }}/scripts/validate.sh ${{ inputs.config-path }}
+        echo "::endgroup::"
+
+    - name: Calculate Scores
+      id: score
+      shell: bash
+      run: |
+        echo "::group::Calculate HAIAMM scores"
+
+        # Get scores as JSON
+        SCORES=$(${{ github.action_path }}/scripts/score.sh ${{ inputs.config-path }} --json)
+
+        # Extract values
+        OVERALL_SCORE=$(echo "$SCORES" | yq -r '.overall_score')
+        MATURITY_LEVEL=$(echo "$SCORES" | yq -r '.maturity_level')
+
+        # Determine threshold
+        if [[ -n "${{ inputs.fail-threshold }}" ]]; then
+          THRESHOLD="${{ inputs.fail-threshold }}"
+        else
+          THRESHOLD=$(echo "$SCORES" | yq -r '.fail_threshold')
+        fi
+
+        # Check if passed
+        if (( $(echo "$OVERALL_SCORE >= $THRESHOLD" | bc -l) )); then
+          PASSED="true"
+        else
+          PASSED="false"
+        fi
+
+        # Set outputs
+        echo "score=$OVERALL_SCORE" >> $GITHUB_OUTPUT
+        echo "level=$MATURITY_LEVEL" >> $GITHUB_OUTPUT
+        echo "passed=$PASSED" >> $GITHUB_OUTPUT
+        echo "threshold=$THRESHOLD" >> $GITHUB_OUTPUT
+
+        # Save for later steps
+        echo "$SCORES" > /tmp/verifhai-scores.json
+
+        echo "Score: $OVERALL_SCORE"
+        echo "Level: $MATURITY_LEVEL"
+        echo "Passed: $PASSED"
+
+        echo "::endgroup::"
+
+    - name: Generate Scorecard
+      id: scorecard
+      if: inputs.generate-scorecard == 'true'
+      shell: bash
+      run: |
+        echo "::group::Generate scorecard"
+        ${{ github.action_path }}/scripts/generate-scorecard.sh ${{ inputs.config-path }}
+        echo "path=${{ inputs.config-path }}/scorecards/latest.md" >> $GITHUB_OUTPUT
+        echo "::endgroup::"
+
+    - name: Comment on PR
+      if: inputs.comment-on-pr == 'true' && github.event_name == 'pull_request'
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        echo "::group::Post PR comment"
+
+        SCORE="${{ steps.score.outputs.score }}"
+        LEVEL="${{ steps.score.outputs.level }}"
+        PASSED="${{ steps.score.outputs.passed }}"
+        THRESHOLD="${{ steps.score.outputs.threshold }}"
+
+        # Emoji based on score
+        if (( $(echo "$SCORE >= 2.5" | bc -l) )); then
+          EMOJI="🟢"
+        elif (( $(echo "$SCORE >= 1.5" | bc -l) )); then
+          EMOJI="🟡"
+        elif (( $(echo "$SCORE >= 0.5" | bc -l) )); then
+          EMOJI="🟠"
+        else
+          EMOJI="🔴"
+        fi
+
+        # Status
+        if [[ "$PASSED" == "true" ]]; then
+          STATUS="✅ **Passed**"
+        else
+          STATUS="❌ **Failed** (below threshold $THRESHOLD)"
+        fi
+
+        # Create comment body
+        COMMENT="## $EMOJI HAIAMM Security Assessment
+
+| Metric | Value |
+|--------|-------|
+| **Score** | $SCORE / 3.0 |
+| **Level** | $LEVEL |
+| **Status** | $STATUS |
+
+<details>
+<summary>Practice Scores</summary>
+
+$(cat /tmp/verifhai-scores.json | yq -r '.practices | to_entries[] | "- **\(.key)**: \(.value)"')
+
+</details>
+
+---
+*[VerifhaiDevOps](https://github.com/your-org/verifhaidevops) - GitOps HAI Security*"
+
+        # Post comment
+        gh pr comment ${{ github.event.pull_request.number }} --body "$COMMENT"
+
+        echo "::endgroup::"
+
+    - name: Commit Scorecards
+      if: inputs.commit-scorecards == 'true' && github.event_name == 'push'
+      shell: bash
+      run: |
+        echo "::group::Commit scorecards"
+
+        git config user.name "VerifhaiDevOps"
+        git config user.email "verifhai@github-actions"
+
+        git add ${{ inputs.config-path }}/scorecards/
+
+        if git diff --staged --quiet; then
+          echo "No changes to commit"
+        else
+          git commit -m "Update HAIAMM scorecard [skip ci]
+
+Score: ${{ steps.score.outputs.score }}
+Level: ${{ steps.score.outputs.level }}"
+          git push
+        fi
+
+        echo "::endgroup::"
+
+    - name: Slack Notification
+      if: inputs.slack-webhook != ''
+      shell: bash
+      run: |
+        echo "::group::Send Slack notification"
+
+        SCORE="${{ steps.score.outputs.score }}"
+        LEVEL="${{ steps.score.outputs.level }}"
+        PASSED="${{ steps.score.outputs.passed }}"
+
+        if [[ "$PASSED" == "true" ]]; then
+          COLOR="good"
+          STATUS="Passed"
+        else
+          COLOR="danger"
+          STATUS="Failed"
+        fi
+
+        curl -X POST -H 'Content-type: application/json' \
+          --data "{
+            \"attachments\": [{
+              \"color\": \"$COLOR\",
+              \"title\": \"HAIAMM Security Assessment\",
+              \"text\": \"Score: $SCORE/3.0 | Level: $LEVEL | Status: $STATUS\",
+              \"footer\": \"VerifhaiDevOps\",
+              \"ts\": $(date +%s)
+            }]
+          }" \
+          ${{ inputs.slack-webhook }}
+
+        echo "::endgroup::"
+
+    - name: Check Threshold
+      shell: bash
+      run: |
+        if [[ "${{ steps.score.outputs.passed }}" != "true" ]]; then
+          echo "::error::HAIAMM score ${{ steps.score.outputs.score }} is below threshold ${{ steps.score.outputs.threshold }}"
+          exit 1
+        fi

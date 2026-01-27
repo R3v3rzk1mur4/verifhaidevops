@@ -1,0 +1,84 @@
+# Implementation Review (IR) Assessment
+# Practice: Review code and configuration for security issues including prompt injection
+# Category: Verification
+# AI Threats Addressed: AGH (Agent Goal Hijack), TM (Tool Misuse)
+
+practice: IR
+domain: software
+assessed_by: your.email@example.com
+assessed_date: 2026-01-23
+status: draft
+
+# Level 1: Foundational
+level_1:
+  - id: IR-L1-01
+    question: "Is code review performed before merge?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L1-02
+    question: "Do reviews check for common vulnerabilities (OWASP)?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L1-03
+    question: "Are AI-specific risks reviewed (prompt injection, etc.)?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L1-04
+    question: "Is configuration reviewed for security issues?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 2: Comprehensive
+level_2:
+  - id: IR-L2-01
+    question: "Is a security-focused code review checklist used?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L2-02
+    question: "Are reviewers trained on AI security risks?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L2-03
+    question: "Is tool/capability access reviewed for least privilege?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L2-04
+    question: "Are security reviews documented and tracked?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 3: Industry-Leading
+level_3:
+  - id: IR-L3-01
+    question: "Is automated security review integrated with manual review?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L3-02
+    question: "Are security review findings tracked to resolution?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: IR-L3-03
+    question: "Is review effectiveness measured and improved?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+notes: ""

@@ -1,0 +1,90 @@
+# Security Testing (ST) Assessment
+# Practice: Test AI systems for vulnerabilities including adversarial robustness testing
+# Category: Verification
+# AI Threats Addressed: AGH (Agent Goal Hijack), TM (Tool Misuse)
+
+practice: ST
+domain: software
+assessed_by: your.email@example.com
+assessed_date: 2026-01-23
+status: draft
+
+# Level 1: Foundational
+level_1:
+  - id: ST-L1-01
+    question: "Is SAST (static analysis) performed on AI code?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L1-02
+    question: "Is secret scanning enabled in CI/CD?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L1-03
+    question: "Are dependencies scanned for vulnerabilities?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L1-04
+    question: "Is basic prompt injection testing performed?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 2: Comprehensive
+level_2:
+  - id: ST-L2-01
+    question: "Is security testing automated in CI/CD?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L2-02
+    question: "Is adversarial testing performed on AI inputs?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L2-03
+    question: "Are permission boundaries tested?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L2-04
+    question: "Is kill switch functionality tested?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L2-05
+    question: "Are OWASP LLM Top 10 vulnerabilities tested?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+# Level 3: Industry-Leading
+level_3:
+  - id: ST-L3-01
+    question: "Is red teaming performed on the AI system?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L3-02
+    question: "Is fuzzing used for AI input testing?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+  - id: ST-L3-03
+    question: "Are AI-specific penetration tests conducted?"
+    response: ""
+    evidence: ""
+    notes: ""
+
+notes: ""

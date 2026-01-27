@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://verifhai.dev/schemas/config.schema.json",
+  "title": "VerifhaiDevOps Configuration",
+  "description": "Configuration file for VerifhaiDevOps HAIAMM assessment",
+  "type": "object",
+  "required": ["version", "project"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Schema version",
+      "enum": ["1.0"]
+    },
+    "project": {
+      "type": "object",
+      "description": "Project information",
+      "required": ["name", "type"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Project name",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of AI system",
+          "enum": ["agent", "llm-integration", "pipeline", "infrastructure", "other"]
+        },
+        "description": {
+          "type": "string",
+          "description": "Brief project description",
+          "maxLength": 500
+        },
+        "risk_level": {
+          "type": "string",
+          "description": "Risk level of the AI system",
+          "enum": ["low", "medium", "high", "critical"],
+          "default": "medium"
+        },
+        "owner": {
+          "type": "string",
+          "description": "Project owner email"
+        },
+        "repository": {
+          "type": "string",
+          "description": "Repository URL"
+        }
+      }
+    },
+    "domains": {
+      "type": "array",
+      "description": "Domains to assess",
+      "items": {
+        "type": "string",
+        "enum": ["software", "data", "infrastructure", "vendors", "processes", "endpoints"]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "default": ["software"]
+    },
+    "practices": {
+      "type": "object",
+      "description": "Practice-specific configuration",
+      "properties": {
+        "enabled": {
+          "type": "array",
+          "description": "Practices to include (default: all)",
+          "items": {
+            "type": "string",
+            "enum": ["SM", "PC", "EG", "TA", "SR", "SA", "DR", "IR", "ST", "EH", "IM", "ML"]
+          }
+        },
+        "required": {
+          "type": "array",
+          "description": "Practices that must be completed",
+          "items": {
+            "type": "string",
+            "enum": ["SM", "PC", "EG", "TA", "SR", "SA", "DR", "IR", "ST", "EH", "IM", "ML"]
+          }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "Assessment settings",
+      "properties": {
+        "fail_threshold": {
+          "type": "number",
+          "description": "Minimum score to pass CI gate",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 1.0
+        },
+        "require_evidence": {
+          "type": "boolean",
+          "description": "Require evidence links for 'yes' responses",
+          "default": false
+        },
+        "assessment_frequency": {
+          "type": "string",
+          "description": "How often to reassess",
+          "enum": ["monthly", "quarterly", "semi-annually", "annually"],
+          "default": "quarterly"
+        },
+        "target_level": {
+          "type": "integer",
+          "description": "Target maturity level",
+          "minimum": 1,
+          "maximum": 3,
+          "default": 2
+        },
+        "auto_commit_scorecards": {
+          "type": "boolean",
+          "description": "Automatically commit generated scorecards",
+          "default": true
+        }
+      }
+    },
+    "notifications": {
+      "type": "object",
+      "description": "Notification settings",
+      "properties": {
+        "slack_webhook": {
+          "type": "string",
+          "description": "Slack webhook URL for notifications"
+        },
+        "email": {
+          "type": "array",
+          "description": "Email addresses for notifications",
+          "items": {
+            "type": "string",
+            "format": "email"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata",
+      "additionalProperties": true
+    }
+  }
+}
